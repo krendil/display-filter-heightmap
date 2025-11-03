@@ -6,7 +6,7 @@ This is a GIMP display filter module that renders greyscale images with a topogr
 Installation
 ------------
 
-Download the appropriate file for your OS, and put it in the `modules` directory for your GIMP installation. On Windows, this is:
+Go to the [Releases section](https://github.com/krendil/display-filter-heightmap/releases), download the appropriate file for your OS, and put it in the `modules` directory for your GIMP installation. On Windows, this is:
 ```
 %AppData%\GIMP\3.0\modules
 ```
@@ -14,6 +14,8 @@ On Linux, this is:
 ```
 ~/.config/GIMP/3.0/modules
 ```
+
+The only difference between version 0.1 and 0.2 is the colours in the gradient. See the screenshots below for more a preview.
 
 Usage
 -----
@@ -27,3 +29,15 @@ Sea Level is a value between 0 and 1 that determines which greyscale values are 
 Resolution is the number of points from the gradient that will be cached and used to render the image. Lower values will introduce more banding artifacts but use less memory. The default value of 1024 should result in no visible banding with the default gradient, and will use 12KiB of memory for the cache.
 
 You may need to disable and re-enable the display filter for changed settings to become visible.
+
+Screenshots
+-----------
+
+This is the image we are editing in greyscale:
+![Raw File](.readmefiles/original.png)
+
+This is how it looks with the v0.1 gradient, which is based on Wikipedia's standard heightmap colours:
+![Version 0.1 Gradient](.readmefiles/gradient1.png)
+
+This is how it looks with the v0.2 gradient, which has higher saturation and contrast, and doesn't get lighter at land elevations near sea level:
+![Version 0.2 Gradient](.readmefiles/gradient2.png)
